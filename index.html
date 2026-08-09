@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anvay AI — document intelligence for Indian financial services</title>
+<meta name="description" content="APIs that classify multi-document files, extract structured fields with confidence scores and bounding boxes, and translate vernacular Indian documents to English.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpath d='M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z' fill='%230B1B2E'/%3E%3Cpath d='M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1B2E; --panel:#10233C; --line:rgba(255,255,255,.08);
+    --teal:#14B8B8; --sweep:#3FD3E0; --muted:#8B9BB0; --paper:#F7F6F2;
+    --paper-ink:#2A3442; --paper-line:#D8D4C8;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:#E7ECF2;
+    font-family:'Geist',system-ui,sans-serif; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--sweep)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--sweep);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .mono{font-family:'Geist Mono',monospace}
+
+  /* nav */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .mark svg{display:block}
+  .mark b{font-weight:600;font-size:17px;letter-spacing:-.02em}
+  .mark b span{color:var(--sweep)}
+  .parent{font-size:13px;color:var(--muted)}
+  .parent a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0 88px}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,52px);font-weight:600;letter-spacing:-.03em;
+    line-height:1.08;color:#fff;
+  }
+  .hero h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--sweep)}
+  .hero p.lede{margin:20px 0 30px;font-size:17px;color:var(--muted);max-width:44ch}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:11px 22px;border-radius:8px;font-size:15px;font-weight:500;
+    text-decoration:none;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--teal),var(--sweep));color:#04222A}
+  .btn-ghost{border:1px solid rgba(255,255,255,.2);color:#fff}
+
+  /* the artifact: document + json */
+  .artifact{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55);border:1px solid var(--line)}
+  .doc{background:var(--paper);color:var(--paper-ink);padding:22px 18px;font-size:10px;position:relative;
+    font-family:'Geist Mono',monospace;line-height:1.9;min-height:340px;overflow:hidden}
+  .doc .row span{white-space:nowrap}
+  .doc h4{font-family:'Geist',sans-serif;font-size:13px;letter-spacing:.02em;text-align:center;margin-bottom:2px}
+  .doc .rule{border-bottom:1px solid var(--paper-line);margin:7px 0}
+  .doc .row{display:flex;justify-content:space-between;gap:8px}
+  .doc .dim{color:#9A958A}
+  .doc .tot{font-weight:500}
+  .hit{position:relative;display:inline-block}
+  .hit::after{content:'';position:absolute;inset:-1px -4px;border:1.5px solid var(--teal);
+    background:rgba(20,184,184,.13);border-radius:2px;opacity:0;transform:scale(.7);
+    animation:boxin .45s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:var(--d,0s)}
+  .hit i{position:absolute;top:-14px;right:-4px;z-index:1;font-style:normal;font-size:8px;letter-spacing:.04em;
+    background:var(--teal);color:#fff;padding:0 5px;border-radius:2px;white-space:nowrap;
+    font-family:'Geist Mono',monospace;line-height:1.6;opacity:0;animation:linein .3s ease forwards;
+    animation-delay:calc(var(--d,0s) + .15s)}
+  .hit.below i{top:auto;bottom:-14px}
+  @keyframes boxin{to{opacity:1;transform:scale(1)}}
+  .json{background:var(--panel);padding:22px 18px;font-size:10.5px;line-height:1.95;overflow:hidden}
+  .json code{font-family:'Geist Mono',monospace;white-space:pre;display:block}
+  .json .ln{opacity:0;animation:linein .4s ease forwards}
+  @keyframes linein{to{opacity:1}}
+  .jk{color:#9FD8DE}.js{color:#E7ECF2}.jn{color:#F0C987}.jc{color:#61748C}
+  .conf{color:#3FD3E0}
+
+  /* capabilities */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+  h2{font-size:28px;font-weight:600;letter-spacing:-.02em;color:#fff;max-width:24ch}
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  .cap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+  .cap h3{font-size:16px;font-weight:600;color:#fff;margin-bottom:8px}
+  .cap p{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .cap pre{background:rgba(0,0,0,.28);border-radius:6px;padding:10px 12px;font-size:11px;line-height:1.8;overflow-x:auto}
+  .cap pre code{font-family:'Geist Mono',monospace;color:#BFE9EC;white-space:pre}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:36px;border-radius:10px;overflow:hidden}
+  .fact{background:var(--panel);padding:18px 22px}
+  .fact b{display:block;color:#fff;font-weight:500;font-size:14.5px;margin-bottom:3px}
+  .fact span{font-size:13.5px;color:var(--muted)}
+
+  /* api */
+  .apiblock{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;overflow-x:auto}
+  .apiblock code{font-family:'Geist Mono',monospace;font-size:12.5px;line-height:2;white-space:pre;color:#BFE9EC}
+  .apiblock .cm{color:#61748C}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  footer a{color:var(--muted)}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;padding:40px 0 56px}
+    .caps{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr}
+    .artifact{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hit::after,.hit i,.json .ln{animation:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="/" aria-label="Anvay AI">
+      <svg viewBox="0 0 120 140" width="26" height="30" aria-hidden="true">
+        <path d="M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z" fill="#FFFFFF"/>
+        <g>
+          <path d="M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z" fill="#0B1B2E"/>
+        </g>
+      </svg>
+      <b>Anvay<span> AI</span></b>
+    </a>
+    <div class="parent">a <a href="#" rel="noopener">MactAI</a> product</div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Every <em>document</em>, read into clean structured data</h1>
+      <p class="lede">
+        Anvay AI reads the files Indian financial services actually receive — scanned invoices,
+        bank statements, KYC documents, vernacular claim files — and returns typed fields with a
+        confidence score and the exact place on the page each value came from.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:hello@anvayai.com?subject=Anvay%20AI%20access">Request access</a>
+        <a class="btn btn-ghost" href="#api">See the API</a>
+      </div>
+    </div>
+
+    <div class="artifact" aria-label="A scanned invoice with extracted fields highlighted, and the JSON the API returned">
+      <div class="doc" aria-hidden="true">
+        <h4>TAX INVOICE</h4>
+        <div class="row dim"><span class="hit" style="--d:1.2s"><i>vendor_name</i>Sharma Motors</span><span>GSTIN 27AABCS1429B1ZK</span></div>
+        <div class="rule"></div>
+        <div class="row"><span>Invoice No.</span><span class="hit" style="--d:.4s"><i>invoice_number</i>INV-2041</span></div>
+        <div class="row"><span>Date</span><span class="hit below" style="--d:.8s"><i>invoice_date</i>12/02/2026</span></div>
+        <div class="row"><span>Billed to</span><span>Axis Claims Dept.</span></div>
+        <div class="rule"></div>
+        <div class="row dim"><span>Denting — front panel</span><span>18,500.00</span></div>
+        <div class="row dim"><span>Windshield</span><span>22,400.00</span></div>
+        <div class="row dim"><span>Labour</span><span>6,200.00</span></div>
+        <div class="rule"></div>
+        <div class="row"><span>CGST + SGST (18%)</span><span>8,478.00</span></div>
+        <div class="row tot"><span>Grand Total</span><span class="hit" style="--d:1.6s"><i>total_amount</i>₹ 55,578.00</span></div>
+        <div class="rule"></div>
+        <div class="row dim"><span>E. &amp; O. E. — Authorized signatory</span><span></span></div>
+      </div>
+      <div class="json">
+        <code><span class="ln" style="animation-delay:.5s">{</span>
+<span class="ln" style="animation-delay:.7s">  <span class="jk">"invoice_number"</span>: {</span>
+<span class="ln" style="animation-delay:.9s">    <span class="jk">"value"</span>: <span class="js">"INV-2041"</span>,</span>
+<span class="ln" style="animation-delay:1.1s">    <span class="jk">"confidence"</span>: <span class="conf">0.98</span>,</span>
+<span class="ln" style="animation-delay:1.3s">    <span class="jk">"box"</span>: { <span class="jk">"page"</span>: <span class="jn">1</span>, <span class="jk">"x"</span>: <span class="jn">0.66</span> }</span>
+<span class="ln" style="animation-delay:1.5s">  },</span>
+<span class="ln" style="animation-delay:1.7s">  <span class="jk">"vendor_name"</span>: {</span>
+<span class="ln" style="animation-delay:1.9s">    <span class="jk">"value"</span>: <span class="js">"Sharma Motors"</span>,</span>
+<span class="ln" style="animation-delay:2.1s">    <span class="jk">"confidence"</span>: <span class="conf">0.99</span></span>
+<span class="ln" style="animation-delay:2.3s">  },</span>
+<span class="ln" style="animation-delay:2.5s">  <span class="jk">"total_amount"</span>: {</span>
+<span class="ln" style="animation-delay:2.7s">    <span class="jk">"value"</span>: <span class="js">"₹ 55,578.00"</span>,</span>
+<span class="ln" style="animation-delay:2.9s">    <span class="jk">"confidence"</span>: <span class="conf">0.95</span></span>
+<span class="ln" style="animation-delay:3.1s">  },</span>
+<span class="ln" style="animation-delay:3.3s">  <span class="jk">"usage"</span>: { <span class="jk">"pages"</span>: <span class="jn">1</span> }</span>
+<span class="ln" style="animation-delay:3.5s">}</span></code>
+      </div>
+    </div>
+  </header>
+
+  <section id="capabilities">
+    <p class="eyebrow">Three operations</p>
+    <h2>One API for the whole document pile</h2>
+    <div class="caps">
+      <div class="cap">
+        <h3>Classify</h3>
+        <p>Split a combined file into its logical documents and label each — with your own
+        type list, or the model's.</p>
+        <pre><code>{ "doc_type": "aadhaar_card",
+  "pages": "1–1", "language": "English" }
+{ "doc_type": "witness_statement",
+  "pages": "2–2", "language": "Marathi" }</code></pre>
+      </div>
+      <div class="cap">
+        <h3>Extract</h3>
+        <p>Define fields in plain language — or let the model choose — and get values,
+        confidence scores and bounding boxes back.</p>
+        <pre><code>{ "name": "total_amount",
+  "description": "grand total payable",
+  "type": "amount" }</code></pre>
+      </div>
+      <div class="cap">
+        <h3>Translate</h3>
+        <p>Faithful, complete English translations of vernacular pages — handwriting
+        included, never summarized.</p>
+        <pre><code>{ "page": 2, "language": "Marathi",
+  "html": "&lt;h2&gt;Witness Statement&lt;/h2&gt;…" }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <p class="eyebrow">Built for Indian financial services</p>
+    <h2>The unglamorous parts, handled</h2>
+    <div class="facts">
+      <div class="fact"><b>Vernacular and handwritten pages</b>
+        <span>Hindi, Marathi, Tamil and more — read, extracted and translated without dropping a line.</span></div>
+      <div class="fact"><b>Every value carries provenance</b>
+        <span>A confidence score, a reason when confidence is low, and the rectangle on the page it came from.</span></div>
+      <div class="fact"><b>Data stays in Mumbai</b>
+        <span>Hosted in AWS ap-south-1 on encrypted storage; documents purge automatically after 30 days.</span></div>
+      <div class="fact"><b>Simple page-based pricing</b>
+        <span>One page processed is one credit. No per-field or per-model arithmetic.</span></div>
+      <div class="fact"><b>Sideways scans fixed first</b>
+        <span>A deterministic orientation pass squares up rotated pages before any model reads them.</span></div>
+      <div class="fact"><b>Sync or async</b>
+        <span>Small documents return inline; large ones run as jobs with webhooks.</span></div>
+    </div>
+  </section>
+
+  <section id="api">
+    <p class="eyebrow">The API</p>
+    <h2>A curl away</h2>
+    <div class="apiblock">
+      <code><span class="cm"># extract three fields from an invoice</span>
+curl -X POST https://api.anvayai.com/v1/extract \
+  -H "Authorization: Bearer $ANVAY_KEY" \
+  -F "file=@invoice.pdf" \
+  -F 'schema=[
+    {"name":"invoice_number","description":"the invoice number"},
+    {"name":"invoice_date","type":"date"},
+    {"name":"total_amount","type":"amount"}
+  ]'</code>
+    </div>
+    <p style="margin-top:18px;font-size:14.5px;color:var(--muted)">
+      A hosted console with projects, templates, usage metering and team management ships with
+      every account. <a href="mailto:hello@anvayai.com?subject=Anvay%20AI%20access">Write to us</a>
+      for a key and a walkthrough.
+    </p>
+  </section>
+
+  <footer>
+    <div>© 2026 Anvium AI Labs Private Limited · Anvay AI is a MactAI product</div>
+    <div><a href="mailto:hello@anvayai.com">hello@anvayai.com</a></div>
+  </footer>
+</div>
+</body>
+</html>
