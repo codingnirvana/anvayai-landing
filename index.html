@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpath d='M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z' fill='%230B1B2E'/%3E%3Cpath d='M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink-900: #050E1A; --ink-800: #0B1B2E; --ink-700: #13263D;
@@ -97,17 +97,25 @@
 
   footer { padding: 48px 0 56px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-500); }
 
-  @media (max-width: 900px) {
-    .container { padding: 0 20px; }
-    section { padding: 64px 0; }
-    h1.serif { font-size: 48px !important; }
-    h2.section-title { font-size: 36px; }
+  /* Caveat handwritten annotation, as on the MACTAI landing illustrations */
+  .scribble { font-family: 'Caveat', cursive; font-size: 19px; color: var(--teal-400); transform: rotate(-3deg); }
+  .scribble svg { display: block; margin: 2px auto 0; }
+
+  /* ---------- Mobile (≤ 860px) ---------- */
+  @media (max-width: 860px) {
+    .container { padding: 0 20px !important; }
+    section { padding: 64px 0 !important; }
+    h1.serif { font-size: 44px !important; line-height: 1.05 !important; }
+    h2.section-title { font-size: 34px !important; margin-top: 12px !important; }
+    p.lead { font-size: 16px !important; margin-top: 16px !important; }
     .navlinks { display: none; }
     .navtag { display: none !important; }
-    .artifact { grid-template-columns: 1fr; }
+    .artifact { grid-template-columns: 1fr !important; gap: 16px !important; margin-top: 40px !important; }
     .caps { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr) !important; gap: 24px !important; margin-top: 48px !important; padding-top: 28px !important; }
+    .stats .serif { font-size: 30px !important; }
+    .scribble { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hit::after, .hit i, .ln, .fade-in { animation: none; opacity: 1; transform: none; }
@@ -155,7 +163,7 @@
       <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--teal-400); margin-right: 8px; vertical-align: middle;"></span>
       Document intelligence · Classify · Extract · Translate
     </div>
-    <h1 class="serif fade-in" style="font-size: 84px; line-height: 0.98; margin: 20px 0 0; max-width: 1000px; text-wrap: balance;">
+    <h1 class="serif fade-in" style="font-size: 96px; line-height: 0.98; margin: 20px 0 0; max-width: 1100px; text-wrap: balance;">
       Every document, read into <em style="background: linear-gradient(110deg, #3FD3E0, #14B8B8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">clean structured data.</em>
     </h1>
     <p style="font-size: 20px; line-height: 1.55; color: rgba(255,255,255,0.72); max-width: 720px; margin-top: 32px;">
@@ -169,6 +177,13 @@
     </div>
 
     <!-- Hero demo: document + extraction -->
+    <div class="scribble" style="position: absolute; right: 4%; margin-top: 46px; text-align: center;">
+      every value, boxed where it<br>sits on the page
+      <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">
+        <path d="M40 2 C30 16, 18 22, 6 28" stroke="#3FD3E0" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M12 22 L6 28 L14 30" stroke="#3FD3E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
     <div class="artifact">
       <div class="doc" aria-label="A scanned invoice with extracted fields highlighted">
         <h4>TAX INVOICE</h4>
