@@ -8,105 +8,113 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpath d='M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z' fill='%230B1B2E'/%3E%3Cpath d='M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Tokens copied from mactai.com */
   :root {
-    --ink-900: #050E1A; --ink-800: #0B1B2E; --ink-700: #13263D;
-    --ink-500: #334863; --ink-300: #7A8AA0;
-    --teal-600: #0E9A9A; --teal-500: #14B8B8; --teal-400: #3FD3E0; --teal-100: #D6F4F4;
-    --saffron-600: #C77820; --saffron-500: #E8973C; --saffron-100: #FBEBD4;
-    --paper: #FAFAF7; --surface: #FFFFFF; --surface-alt: #F2F2ED;
-    --border: #E6E4DD; --border-strong: #C8C5BB;
-    --shadow-sm: 0 2px 6px rgba(11,27,46,0.08);
-    --shadow-md: 0 8px 24px rgba(11,27,46,0.08), 0 2px 4px rgba(11,27,46,0.04);
-    --shadow-lg: 0 24px 48px rgba(11,27,46,0.14), 0 4px 12px rgba(11,27,46,0.06);
+    --text:#171F33;
+    --ink-900:#384880; --ink-800:#43538E; --ink-700:#57679C;
+    --ink-500:#525C76; --ink-300:#95917E;
+    --indigo:#3A4A80;
+    --maroon-600:#5E1A20; --maroon-500:#7C2128; --maroon-400:#A2434A; --maroon-100:#ECDBD6;
+    --gold-600:#8A6A2C; --gold-500:#A9843A; --gold-400:#C6A758; --gold-100:#F0E7D0;
+    --green-600:#2E5A3E;
+    --success:#2E5A3E; --warn:#8A6A2C; --danger:#9E342E;
+    --paper:#F4EEE1; --surface:#FBF6EA; --surface-alt:#EBE2CE;
+    --border:#DDD2B8; --border-strong:#C4B58F;
+    --gold-line:rgba(169,132,58,0.30);
+    --shadow-sm:0 2px 6px rgba(60,42,24,0.10);
+    --shadow-md:0 8px 24px rgba(60,42,24,0.12), 0 2px 4px rgba(60,42,24,0.06);
+    --shadow-lg:0 24px 48px rgba(40,26,14,0.20), 0 4px 12px rgba(40,26,14,0.10);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink-900); font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  ::selection { background: var(--teal-500); color: #fff; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--text); font-family: 'Hind', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--gold-400); color: var(--text); }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--teal-500); outline-offset: 3px; border-radius: 2px; }
-  .serif { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -0.02em; }
-  .mono  { font-family: 'Geist Mono', monospace; }
-  .eyebrow { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--teal-600); letter-spacing: 0.15em; text-transform: uppercase; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; border: 1px solid transparent; text-decoration: none; transition: transform 120ms; font-family: inherit; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 3px; }
+  .serif { font-family: 'Playfair Display', 'Tiro Devanagari Hindi', serif; font-weight: 400; letter-spacing: -0.02em; }
+  .mono  { font-family: 'IBM Plex Mono', monospace; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--maroon-600); }
+  .eyebrow.on-dark { color: var(--gold-400); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 2px; font-size: 15px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: transform 120ms, background 160ms, border-color 160ms; font-family: inherit; letter-spacing: 0.01em; text-decoration: none; }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--teal-500); color: #fff; border-color: var(--teal-500); }
-  .btn-primary:hover { background: var(--teal-600); }
+  .btn-primary { background: var(--maroon-500); color: var(--paper); border-color: var(--maroon-500); }
+  .btn-primary:hover { background: var(--maroon-600); border-color: var(--maroon-600); }
   .btn-ghost { background: transparent; color: inherit; border-color: currentColor; opacity: 0.9; }
   .container { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
-  section { padding: 120px 0; border-bottom: 1px solid var(--border); }
-  h2.section-title { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 16px 0 0; max-width: 900px; text-wrap: balance; }
-  p.lead { font-size: 19px; line-height: 1.6; color: var(--ink-500); max-width: 720px; margin-top: 24px; }
+  section { padding: 110px 0; border-bottom: 1px solid var(--border); }
+  section.dark { background: var(--ink-900); color: var(--paper); border-bottom: 0; }
+  h2.section-title { font-family: 'Playfair Display', 'Tiro Devanagari Hindi', serif; font-weight: 400; font-size: 54px; line-height: 1.06; letter-spacing: -0.02em; margin: 16px 0 0; max-width: 900px; text-wrap: balance; }
+  p.lead { font-size: 19px; line-height: 1.65; color: var(--ink-500); max-width: 720px; margin-top: 24px; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .fade-in { animation: fadeUp 0.7s ease both; }
 
   /* nav */
-  nav { position: sticky; top: 0; z-index: 50; background: rgba(250,250,247,0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(244,238,225,0.88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
   .navbar { display: flex; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
   .navlinks { flex: 1; display: flex; gap: 24px; justify-content: center; font-size: 14px; color: var(--ink-500); }
   .navlinks a { text-decoration: none; }
 
   /* hero artifact */
-  .artifact { margin-top: 80px; display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: stretch; max-width: 1100px; }
-  .doc { position: relative; background: var(--surface); color: #2A3442; border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.4); padding: 26px 22px; font-family: 'Geist Mono', monospace; font-size: 10.5px; line-height: 2.0; overflow: hidden; }
-  .doc h4 { font-family: 'Geist', sans-serif; font-size: 13px; letter-spacing: .02em; text-align: center; margin: 0 0 4px; }
-  .doc .rule { border-bottom: 1px solid #E3E0D6; margin: 8px 0; }
+  .artifact { margin-top: 76px; display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: stretch; max-width: 1100px; }
+  .doc { position: relative; background: var(--surface); color: #2A2418; border: 1px solid var(--border-strong); border-radius: 2px; box-shadow: var(--shadow-lg); padding: 26px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; line-height: 2.0; overflow: hidden; }
+  .doc h4 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 14px; letter-spacing: .04em; text-align: center; margin: 0 0 4px; }
+  .doc .rule { border-bottom: 1px solid var(--border); margin: 8px 0; }
   .doc .row { display: flex; justify-content: space-between; gap: 8px; }
   .doc .row span { white-space: nowrap; }
-  .doc .dim { color: #9A958A; }
+  .doc .dim { color: var(--ink-300); }
   .doc .tot { font-weight: 500; }
   .hit { position: relative; display: inline-block; }
-  .hit::after { content: ''; position: absolute; inset: -1px -5px; border: 2px solid var(--teal-500); background: rgba(20,184,184,0.16); border-radius: 4px; box-shadow: 0 0 0 3px rgba(20,184,184,0.12); opacity: 0; transform: scale(.7); animation: boxin .45s cubic-bezier(.2,.9,.3,1.2) forwards; animation-delay: var(--d, 0s); }
-  .hit i { position: absolute; top: -17px; right: -5px; z-index: 1; font-style: normal; font-size: 8.5px; letter-spacing: .08em; background: var(--teal-500); color: #fff; padding: 1px 6px; border-radius: 3px; white-space: nowrap; font-family: 'Geist Mono', monospace; opacity: 0; animation: fadeUp .3s ease forwards; animation-delay: calc(var(--d, 0s) + .15s); }
+  .hit::after { content: ''; position: absolute; inset: -1px -5px; border: 2px solid var(--maroon-500); background: rgba(124,33,40,0.10); border-radius: 2px; box-shadow: 0 0 0 3px rgba(124,33,40,0.08); opacity: 0; transform: scale(.7); animation: boxin .45s cubic-bezier(.2,.9,.3,1.2) forwards; animation-delay: var(--d, 0s); }
+  .hit i { position: absolute; top: -17px; right: -5px; z-index: 1; font-style: normal; font-size: 8.5px; letter-spacing: .08em; background: var(--maroon-500); color: var(--paper); padding: 1px 6px; border-radius: 2px; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; opacity: 0; animation: fadeUp .3s ease forwards; animation-delay: calc(var(--d, 0s) + .15s); }
   .hit.below i { top: auto; bottom: -17px; }
   @keyframes boxin { to { opacity: 1; transform: scale(1); } }
 
-  .jsonpane { background: var(--ink-800); border-radius: 8px; overflow: hidden; font-family: 'Geist Mono', monospace; font-size: 12px; color: #D5E1F0; display: flex; flex-direction: column; }
-  .jsonbar { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; gap: 8px; align-items: center; }
+  .jsonpane { background: #2A3354; border: 1px solid rgba(198,167,88,0.25); border-radius: 2px; overflow: hidden; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--paper); display: flex; flex-direction: column; box-shadow: var(--shadow-md); }
+  .jsonbar { padding: 10px 14px; border-bottom: 1px solid rgba(244,238,225,0.14); display: flex; gap: 8px; align-items: center; }
   .dots { display: flex; gap: 4px; }
-  .dots span { width: 10px; height: 10px; border-radius: 999px; display: block; }
+  .dots span { width: 10px; height: 10px; border-radius: 999px; display: block; opacity: .85; }
   .jsonpane pre { margin: 0; padding: 16px; line-height: 1.7; overflow: auto; flex: 1; }
-  .jk { color: #3FD3E0; } .js { color: #E8973C; } .jn { color: #14B8B8; }
+  .jk { color: var(--gold-400); } .js { color: #EDE4CF; } .jn { color: #B9C6F0; }
   .ln { opacity: 0; animation: fadeUp .4s ease forwards; }
 
   /* stats strip */
-  .stats { margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
-  .stats .serif { font-size: 44px; color: var(--teal-400); line-height: 1; }
-  .stats div div:last-child { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+  .stats { margin-top: 68px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 32px; border-top: 1px solid var(--gold-line); }
+  .stats .serif { font-size: 42px; color: var(--gold-400); line-height: 1; }
+  .stats div div:last-child { font-size: 13.5px; color: rgba(244,238,225,0.72); margin-top: 6px; }
 
   /* capability cards */
   .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
-  .cap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; box-shadow: var(--shadow-sm); }
-  .cap .eyebrow { color: var(--saffron-600); }
-  .cap h3 { font-size: 18px; font-weight: 600; margin: 10px 0 8px; }
-  .cap p { font-size: 14.5px; line-height: 1.6; color: var(--ink-500); margin: 0 0 16px; }
-  .cap pre { background: var(--ink-800); border-radius: 8px; padding: 12px 14px; font-size: 11px; line-height: 1.75; overflow-x: auto; margin: 0; }
-  .cap pre code { font-family: 'Geist Mono', monospace; color: #D5E1F0; white-space: pre; }
+  .cap { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 28px; box-shadow: var(--shadow-sm); }
+  .cap h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: 21px; margin: 10px 0 8px; }
+  .cap p { font-size: 15px; line-height: 1.65; color: var(--ink-500); margin: 0 0 16px; }
+  .cap pre { background: #2A3354; border-radius: 2px; padding: 12px 14px; font-size: 11px; line-height: 1.75; overflow-x: auto; margin: 0; }
+  .cap pre code { font-family: 'IBM Plex Mono', monospace; color: var(--paper); white-space: pre; }
 
   /* facts */
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
-  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px 26px; box-shadow: var(--shadow-sm); }
-  .fact b { display: block; font-weight: 600; font-size: 15.5px; margin-bottom: 4px; }
-  .fact span { font-size: 14px; line-height: 1.6; color: var(--ink-500); }
+  .fact { background: var(--surface); border: 1px solid var(--border); border-radius: 2px; padding: 22px 26px; box-shadow: var(--shadow-sm); border-top: 2px solid var(--gold-line); }
+  .fact b { display: block; font-weight: 600; font-size: 16px; margin-bottom: 4px; }
+  .fact span { font-size: 14.5px; line-height: 1.65; color: var(--ink-500); }
 
   /* api */
-  .apiblock { margin-top: 56px; background: var(--ink-800); border-radius: 12px; padding: 24px; overflow-x: auto; box-shadow: var(--shadow-md); max-width: 860px; }
-  .apiblock code { font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 2; white-space: pre; color: #D5E1F0; }
-  .apiblock .cm { color: var(--ink-300); }
+  .apiblock { margin-top: 56px; background: #2A3354; border: 1px solid rgba(198,167,88,0.25); border-radius: 2px; padding: 24px; overflow-x: auto; box-shadow: var(--shadow-md); max-width: 860px; }
+  .apiblock code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 2; white-space: pre; color: var(--paper); }
+  .apiblock .cm { color: rgba(244,238,225,0.5); }
 
-  footer { padding: 48px 0 56px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-500); }
+  footer { padding: 44px 0 52px; font-size: 14px; color: var(--ink-500); }
 
-  /* Caveat handwritten annotation, as on the MACTAI landing illustrations */
-  .scribble { font-family: 'Caveat', cursive; font-size: 19px; color: var(--teal-400); transform: rotate(-3deg); }
+  /* Caveat handwritten annotation, as on mactai.com */
+  .scribble { font-family: 'Caveat', cursive; font-size: 19px; color: var(--gold-400); transform: rotate(-3deg); }
   .scribble svg { display: block; margin: 2px auto 0; }
 
   /* ---------- Mobile (≤ 860px) ---------- */
   @media (max-width: 860px) {
     .container { padding: 0 20px !important; }
     section { padding: 64px 0 !important; }
-    h1.serif { font-size: 44px !important; line-height: 1.05 !important; }
-    h2.section-title { font-size: 34px !important; margin-top: 12px !important; }
+    h1.serif { font-size: 42px !important; line-height: 1.06 !important; }
+    h2.section-title { font-size: 32px !important; margin-top: 12px !important; }
     p.lead { font-size: 16px !important; margin-top: 16px !important; }
     .navlinks { display: none; }
     .navtag { display: none !important; }
@@ -114,7 +122,7 @@
     .caps { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr) !important; gap: 24px !important; margin-top: 48px !important; padding-top: 28px !important; }
-    .stats .serif { font-size: 30px !important; }
+    .stats .serif { font-size: 28px !important; }
     .scribble { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -128,9 +136,9 @@
 <nav>
   <div class="container navbar">
     <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-      <svg width="28" height="32" viewBox="0 0 120 140" fill="none" aria-hidden="true">
+      <svg width="26" height="30" viewBox="0 0 120 140" fill="none" aria-hidden="true">
         <defs>
-          <linearGradient id="navsweep" x1="80" y1="10" x2="90" y2="130" gradientUnits="userSpaceOnUse">
+          <linearGradient id="sweep" x1="80" y1="10" x2="90" y2="130" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#3FD3E0" /><stop offset="1" stop-color="#14B8B8" />
           </linearGradient>
           <clipPath id="navclip"><path d="M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z" /></clipPath>
@@ -138,50 +146,50 @@
         <path d="M60 4 L112 18 L112 72 C112 102 90 126 60 136 C30 126 8 102 8 72 L8 18 Z" fill="#0B1B2E"/>
         <g clip-path="url(#navclip)">
           <path d="M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z" fill="#fff"/>
-          <path d="M78 18 L98 18 L58 138 L38 138 Z" fill="url(#navsweep)"/>
+          <path d="M78 18 L98 18 L58 138 L38 138 Z" fill="url(#sweep)"/>
           <path d="M60 28 L92 108 L78 108 L72 92 L48 92 L42 108 L28 108 Z M60 54 L52 78 L68 78 Z" fill="#fff"/>
-          <path d="M72 92 L78 108 L92 108 L86 92 Z" fill="url(#navsweep)"/>
+          <path d="M72 92 L78 108 L92 108 L86 92 Z" fill="url(#sweep)"/>
         </g>
       </svg>
-      <span style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">Anvaya&nbsp;<span style="background: linear-gradient(135deg, #3FD3E0, #14B8B8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">AI</span></span>
-      <span class="mono navtag" style="font-size: 10px; color: var(--ink-300); letter-spacing: 0.1em; padding-left: 12px; margin-left: 4px; border-left: 1px solid var(--border); line-height: 1.2;">A PRODUCT OF<br/><span style="color: var(--ink-700); font-weight: 500;">ANVIUM AI LABS</span></span>
+      <span style="font-size: 18px; font-weight: 600; letter-spacing: 0.01em;">Anvaya <span style="color: var(--maroon-500);">AI</span></span>
+      <span class="mono navtag" style="font-size: 10px; color: var(--ink-300); letter-spacing: 0.1em; padding-left: 12px; margin-left: 4px; border-left: 1px solid var(--border); line-height: 1.2;">A PRODUCT OF<br/><span style="color: var(--text); font-weight: 500;">MACTAI · ANVIUM AI LABS</span></span>
     </a>
     <div class="navlinks">
       <a href="#capabilities">Product</a>
       <a href="#why">Why Anvaya</a>
       <a href="#api">API</a>
     </div>
-    <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Request access</a>
+    <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access" class="btn btn-primary" style="padding: 9px 16px; font-size: 13px;">Request access</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<section id="top" style="padding-top: 100px; padding-bottom: 100px; background: var(--ink-900); color: #fff; border-bottom: 0; position: relative; overflow: hidden;">
-  <div style="position: absolute; top: -200px; right: -200px; width: 800px; height: 800px; background: radial-gradient(circle, rgba(20,184,184,0.25), transparent 60%); pointer-events: none;"></div>
+<section class="dark" id="top" style="padding-top: 96px; padding-bottom: 96px; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: -220px; right: -220px; width: 780px; height: 780px; background: radial-gradient(circle, rgba(198,167,88,0.16), transparent 60%); pointer-events: none;"></div>
   <div class="container" style="position: relative;">
-    <div class="eyebrow" style="color: var(--teal-400);">
-      <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--teal-400); margin-right: 8px; vertical-align: middle;"></span>
+    <div class="eyebrow on-dark">
+      <span style="display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--gold-400); margin-right: 8px; vertical-align: middle;"></span>
       Document intelligence · Classify · Extract · Translate
     </div>
-    <h1 class="serif fade-in" style="font-size: 96px; line-height: 0.98; margin: 20px 0 0; max-width: 1100px; text-wrap: balance;">
-      Every document, read into <em style="background: linear-gradient(110deg, #3FD3E0, #14B8B8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">clean structured data.</em>
+    <h1 class="serif fade-in" style="font-size: clamp(40px, 5.4vw, 80px); line-height: 1.03; margin: 22px 0 0; max-width: 1020px; text-wrap: balance;">
+      Every document, read into <em style="font-style: italic; color: var(--gold-400);">clean structured data.</em>
     </h1>
-    <p style="font-size: 20px; line-height: 1.55; color: rgba(255,255,255,0.72); max-width: 720px; margin-top: 32px;">
+    <p style="font-size: 19px; line-height: 1.6; color: rgba(244,238,225,0.78); max-width: 720px; margin-top: 30px;">
       Anvaya AI reads the files Indian financial services actually receive — scanned invoices,
       bank statements, KYC documents, vernacular claim files — and returns typed fields with a
       confidence score and the exact place on the page each value came from.
     </p>
-    <div style="display: flex; gap: 12px; margin-top: 40px;">
-      <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access" class="btn btn-primary" style="padding: 14px 22px; font-size: 15px;">Request access →</a>
-      <a href="#api" class="btn btn-ghost" style="padding: 14px 22px; font-size: 15px; color: #fff; border-color: rgba(255,255,255,0.25);">See the API</a>
+    <div style="display: flex; gap: 12px; margin-top: 38px;">
+      <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access" class="btn btn-primary">Request access →</a>
+      <a href="#api" class="btn btn-ghost" style="color: var(--paper); border-color: rgba(244,238,225,0.35);">See the API</a>
     </div>
 
     <!-- Hero demo: document + extraction -->
-    <div class="scribble" style="position: absolute; right: 4%; margin-top: 46px; text-align: center;">
+    <div class="scribble" style="position: absolute; right: 4%; margin-top: 44px; text-align: center;">
       every value, boxed where it<br>sits on the page
       <svg width="46" height="34" viewBox="0 0 46 34" fill="none" aria-hidden="true">
-        <path d="M40 2 C30 16, 18 22, 6 28" stroke="#3FD3E0" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-        <path d="M12 22 L6 28 L14 30" stroke="#3FD3E0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M40 2 C30 16, 18 22, 6 28" stroke="#C6A758" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <path d="M12 22 L6 28 L14 30" stroke="#C6A758" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
     </div>
     <div class="artifact">
@@ -204,8 +212,8 @@
       </div>
       <div class="jsonpane">
         <div class="jsonbar">
-          <div class="dots"><span style="background:#FF5F57"></span><span style="background:#FEBC2E"></span><span style="background:#28C840"></span></div>
-          <span style="color: #7A8AA0; font-size: 10px; margin-left: 8px;">POST /v1/extract · 200 OK · 9.4s</span>
+          <div class="dots"><span style="background:#A2434A"></span><span style="background:#C6A758"></span><span style="background:#2E5A3E"></span></div>
+          <span class="mono" style="color: rgba(244,238,225,0.55); font-size: 10px; margin-left: 8px;">POST /v1/extract · 200 OK · 9.4s</span>
         </div>
 <pre><span class="ln" style="animation-delay:.5s">{</span>
 <span class="ln" style="animation-delay:.7s">  <span class="jk">"invoice_number"</span>: {</span>
@@ -322,9 +330,9 @@ curl -X POST https://api.anvayai.com/v1/extract \
   </div>
 </section>
 
-<footer>
-  <div class="container" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 0;">
-    <div>© 2026 Anvium AI Labs Private Limited · Anvaya AI</div>
+<footer style="border-top: 1px solid var(--border);">
+  <div class="container" style="display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+    <div>© 2026 Anvium AI Labs Private Limited · Anvaya AI · a MACTAI product</div>
     <div><a href="mailto:hello@anvayai.com">hello@anvayai.com</a></div>
   </div>
 </footer>
