@@ -175,9 +175,10 @@
       Every document, read into <em style="font-style: italic; color: var(--gold-400);">clean structured data.</em>
     </h1>
     <p style="font-size: 19px; line-height: 1.6; color: rgba(244,238,225,0.78); max-width: 720px; margin-top: 30px;">
-      Anvaya AI reads the files Indian financial services actually receive — scanned invoices,
-      bank statements, KYC documents, vernacular claim files — and returns typed fields with a
-      confidence score and the exact place on the page each value came from.
+      Anvaya AI reads the files Indian financial services and healthcare actually receive —
+      scanned invoices, bank statements, KYC documents, handwritten doctor notes, medical
+      bills, vernacular claim files — and returns typed fields with a confidence score and
+      the exact place on the page each value came from.
     </p>
     <div style="display: flex; gap: 12px; margin-top: 38px;">
       <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access" class="btn btn-primary">Request access →</a>
@@ -259,10 +260,10 @@
         <h3>Classify</h3>
         <p>Split a combined file into its logical documents and label each — with your own
         type list, or the model's.</p>
-        <pre><code>{ <span class="jk">"doc_type"</span>: <span class="js">"aadhaar_card"</span>,
-  <span class="jk">"pages"</span>: <span class="js">"1–1"</span>, <span class="jk">"language"</span>: <span class="js">"English"</span> }
-{ <span class="jk">"doc_type"</span>: <span class="js">"witness_statement"</span>,
-  <span class="jk">"pages"</span>: <span class="js">"2–2"</span>, <span class="jk">"language"</span>: <span class="js">"Marathi"</span> }</code></pre>
+        <pre><code>{ <span class="jk">"doc_type"</span>: <span class="js">"discharge_summary"</span>,
+  <span class="jk">"pages"</span>: <span class="js">"1–3"</span>, <span class="jk">"language"</span>: <span class="js">"English"</span> }
+{ <span class="jk">"doc_type"</span>: <span class="js">"doctor_notes"</span>,
+  <span class="jk">"pages"</span>: <span class="js">"4–4"</span>, <span class="jk">"language"</span>: <span class="js">"Marathi"</span> }</code></pre>
       </div>
       <div class="cap">
         <div class="eyebrow">/v1/extract</div>
@@ -292,7 +293,7 @@
     <h2 class="section-title">The unglamorous parts, handled.</h2>
     <div class="facts">
       <div class="fact"><b>Vernacular and handwritten pages</b>
-        <span>Hindi, Marathi, Tamil and more — read, extracted and translated without dropping a line.</span></div>
+        <span>Hindi, Marathi, Tamil and more — including handwritten doctor notes and witness statements — read, extracted and translated without dropping a line.</span></div>
       <div class="fact"><b>Every value carries provenance</b>
         <span>A confidence score, a reason when confidence is low, and the rectangle on the page it came from.</span></div>
       <div class="fact"><b>Data stays in Mumbai</b>
@@ -324,7 +325,7 @@ curl -X POST https://api.anvayai.com/v1/extract \
   ]'</code>
     </div>
     <p style="margin-top: 24px; font-size: 15px; color: var(--ink-500); max-width: 720px;">
-      Templates for invoices, bank statements, Aadhaar and driving licences come built in.
+      Templates for invoices, bank statements, medical bills, discharge summaries, Aadhaar and driving licences come built in.
       <a href="mailto:hello@anvayai.com?subject=Anvaya%20AI%20access">Write to us</a> for a key and a walkthrough.
     </p>
   </div>
