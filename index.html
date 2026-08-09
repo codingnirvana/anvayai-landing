@@ -73,6 +73,17 @@
 
   .jsonpane { background: #2A3354; border: 1px solid rgba(198,167,88,0.25); border-radius: 2px; overflow: hidden; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--paper); display: flex; flex-direction: column; box-shadow: var(--shadow-md); }
   .jsonbar { padding: 10px 14px; border-bottom: 1px solid rgba(244,238,225,0.14); display: flex; gap: 8px; align-items: center; }
+  .viewtabs { margin-left: auto; display: flex; gap: 4px; }
+  .viewtab { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: rgba(244,238,225,0.55); border: 1px solid transparent; border-radius: 2px; padding: 3px 9px; cursor: pointer; }
+  .viewtab.active { color: var(--gold-400); border-color: rgba(198,167,88,0.45); }
+  .xtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .xtable th { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: rgba(244,238,225,0.5); text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(244,238,225,0.14); }
+  .xtable td { padding: 9px 10px; border-bottom: 1px solid rgba(244,238,225,0.08); vertical-align: top; }
+  .xtable td.f { font-family: 'IBM Plex Mono', monospace; color: var(--gold-400); font-size: 11px; white-space: nowrap; }
+  .xtable td.v { color: var(--paper); font-family: 'Hind', sans-serif; font-size: 13px; }
+  .xtable td.c { text-align: right; font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .conf-hi { color: #9CC5A0; } .conf-na { color: rgba(244,238,225,0.4); }
+  .nullnote { display: block; font-size: 11px; color: rgba(244,238,225,0.45); }
   .dots { display: flex; gap: 4px; }
   .dots span { width: 10px; height: 10px; border-radius: 999px; display: block; opacity: .85; }
   .jsonpane pre { margin: 0; padding: 16px; line-height: 1.7; overflow: auto; flex: 1; }
@@ -106,7 +117,7 @@
   footer { padding: 44px 0 52px; font-size: 14px; color: var(--ink-500); }
 
   /* Caveat handwritten annotation, as on mactai.com */
-  .scribble { font-family: 'Caveat', cursive; font-size: 19px; color: var(--gold-400); transform: rotate(-3deg); }
+  .scribble { font-family: 'Caveat', cursive; font-size: 19px; color: var(--gold-400); transform: rotate(-3deg); pointer-events: none; }
   .scribble svg { display: block; margin: 2px auto 0; }
 
   /* ---------- Mobile (≤ 860px) ---------- */
@@ -215,8 +226,26 @@
         <div class="jsonbar">
           <div class="dots"><span style="background:#A2434A"></span><span style="background:#C6A758"></span><span style="background:#2E5A3E"></span></div>
           <span class="mono" style="color: rgba(244,238,225,0.55); font-size: 10px; margin-left: 8px;">POST /v1/extract · 200 OK · 9.4s</span>
+          <div class="viewtabs">
+            <button type="button" class="viewtab active" id="tab-table" onclick="showView('table')">Fields</button>
+            <button type="button" class="viewtab" id="tab-json" onclick="showView('json')">JSON</button>
+          </div>
         </div>
-<pre><span class="ln" style="animation-delay:.5s">{</span>
+        <div id="view-table" style="padding: 6px 8px;">
+          <table class="xtable">
+            <thead><tr><th>Field</th><th>Value</th><th style="text-align:right">Confidence</th></tr></thead>
+            <tbody>
+              <tr class="ln" style="animation-delay:.5s"><td class="f">invoice_number</td><td class="v">INV-2041</td><td class="c conf-hi">0.98</td></tr>
+              <tr class="ln" style="animation-delay:.8s"><td class="f">invoice_date</td><td class="v">12/02/2026</td><td class="c conf-hi">0.98</td></tr>
+              <tr class="ln" style="animation-delay:1.1s"><td class="f">vendor_name</td><td class="v">Sharma Motors</td><td class="c conf-hi">0.99</td></tr>
+              <tr class="ln" style="animation-delay:1.4s"><td class="f">vendor_gstin</td><td class="v">—<span class="nullnote">not printed on this invoice</span></td><td class="c conf-na">null</td></tr>
+              <tr class="ln" style="animation-delay:1.7s"><td class="f">buyer_name</td><td class="v">Axis Claims Dept.</td><td class="c conf-hi">0.95</td></tr>
+              <tr class="ln" style="animation-delay:2.0s"><td class="f">tax_amount</td><td class="v">₹ 8,478.00</td><td class="c conf-hi">0.97</td></tr>
+              <tr class="ln" style="animation-delay:2.3s"><td class="f">total_amount</td><td class="v">₹ 55,578.00</td><td class="c conf-hi">0.95</td></tr>
+            </tbody>
+          </table>
+        </div>
+<pre id="view-json" style="display:none;"><span class="ln" style="animation-delay:.5s">{</span>
 <span class="ln" style="animation-delay:.7s">  <span class="jk">"invoice_number"</span>: {</span>
 <span class="ln" style="animation-delay:.9s">    <span class="jk">"value"</span>: <span class="js">"INV-2041"</span>,</span>
 <span class="ln" style="animation-delay:1.1s">    <span class="jk">"confidence"</span>: <span class="jn">0.98</span>,</span>
@@ -338,5 +367,13 @@ curl -X POST https://api.anvayai.com/v1/extract \
   </div>
 </footer>
 
+<script>
+  function showView(which) {
+    document.getElementById('view-table').style.display = which === 'table' ? '' : 'none';
+    document.getElementById('view-json').style.display = which === 'json' ? '' : 'none';
+    document.getElementById('tab-table').classList.toggle('active', which === 'table');
+    document.getElementById('tab-json').classList.toggle('active', which === 'json');
+  }
+</script>
 </body>
 </html>
